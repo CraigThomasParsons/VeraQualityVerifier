@@ -1,0 +1,76 @@
+# Vera Configuration
+# Copy to config.yaml and edit values
+
+vera:
+  # QAQueue connection (read-only)
+  qaqueue:
+    api_url: "http://qa.elasticgun.com:8008/api"
+    api_token_env: "QAQUEUE_API_TOKEN"
+    poll_interval_seconds: 30
+
+  # Display isolation
+  display:
+    type: "xvfb"              # "xvfb" | "vnc" | "native"
+    resolution: "1920x1080"
+    display_number: 99
+
+  # Test execution
+  execution:
+    timeout_seconds: 300
+    screenshot_on_error: true
+    screenshot_on_step: true
+    video_recording: false
+    allowed_domains:
+      - "*.elasticgun.com"
+      - "localhost"
+      - "127.0.0.1"
+      - "host.docker.internal"
+
+  # AI Evaluator
+  evaluator:
+    provider: "openai"
+    model: "gpt-5.2"
+    api_key_env: "OPENAI_API_KEY"
+    max_tokens: 2000
+    temperature: 0.1
+
+  # Evidence storage
+  evidence:
+    root: "./evidence"
+    retention_days: 30
+
+  # Verdict storage
+  verdicts:
+    root: "./verdicts"
+
+  # Logging
+  logs:
+    root: "./logs"
+    level: "INFO"
+    audit_enabled: true
+
+  # Event bus (RabbitMQ)
+  events:
+    enabled: true
+    host: "localhost"
+    port: 5672
+    username: "guest"
+    password_env: "RABBITMQ_PASSWORD"
+    exchange: "ccdf.events"
+    routing_keys:
+      pass: "piper.task.confirmed"
+      fail: "devbacklog.task.failed"
+
+  # Safety settings
+  safety:
+    readonly_mounts: true
+    audit_logging: true
+    max_actions_per_test: 100
+    action_whitelist:
+      - "navigate"
+      - "click"
+      - "type"
+      - "screenshot"
+      - "wait"
+      - "scroll"
+      - "hover"

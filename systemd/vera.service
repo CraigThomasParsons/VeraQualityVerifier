@@ -1,0 +1,32 @@
+[Unit]
+Description=Vera Visual QA Agent
+After=network.target rabbitmq-server.service
+Requires=xvfb.service
+
+[Service]
+Type=simple
+User=vera
+Group=vera
+WorkingDirectory=/opt/vera
+ExecStart=/opt/vera/venv/bin/python /opt/vera/bin/vera_daemon.py
+Restart=always
+RestartSec=10
+
+# Security hardening
+ReadOnlyPaths=/
+ReadWritePaths=/opt/vera/evidence /opt/vera/verdicts /opt/vera/logs
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
+# Environment
+Environment="DISPLAY=:99"
+Environment="PYTHONUNBUFFERED=1"
+EnvironmentFile=/opt/vera/.env
+
+[Install]
+WantedBy=multi-user.target
